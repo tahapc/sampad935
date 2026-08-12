@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="mobile-font-scale">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ریاضی نهم سمپاد</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
+    <style id="dynamic-font-style"></style>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/rastikerdar/estedad-font@v5.3.a/dist/font-face.css');
+        /* Define fonts and base styles */
+
+        :root, [data-theme='روز'] {
+            --bg: 255 255 255;
+            --surface: 255 255 255;
+            --surface-alpha: rgba(255, 255, 255, 0.5);
+            --surface-alpha-heavy: rgba(255, 255, 255, 0.8);
+            --foreground: 15 23 42;
+            --primary: 43 123 228;
+            --primary-content: 255 255 255;
+            --accent: 245 166 35;
+            --shadow-color: 43 123 228;
+            --gradient: linear-gradient(135deg, #2B7BE4 0%, #6EC1FF 100%);
+        }
+
+        [data-theme='شب'] {
+            --bg: 13 14 20; /* Very deep cozy slate-indigo night sky */
+            --surface: 22 24 35; /* Perfect elegant deep dark card surface */
+            --surface-alpha: rgba(22, 24, 35, 0.6);
+            --surface-alpha-heavy: rgba(22, 24, 35, 0.9);
+            --foreground: 226 232 240; /* Cozy slate-200 readable text */
+            --primary: 139 92 246; /* Violet-500 - soft and glowing */
+            --primary-content: 255 255 255;
+            --accent: 251 191 36; /* Amber-400 */
+            --shadow-color: 139 92 246;
+            --gradient: linear-gradient(135deg, #8B5CF6 0%, #4C1D95 100%);
+        }
+
+        /* --- GLOBAL AUTOMATIC NIGHT THEME (شب) COMPATIBILITY OVERRIDES --- */
+        [data-theme='شب'] .bg-white,
+        [data-theme='شب'] .bg-slate-50,
+        [data-theme='شب'] .bg-slate-100,
+        [data-theme='شب'] .bg-gray-50,
+        [data-theme='شب'] .bg-gray-100,
+        [data-theme='شب'] .bg-zinc-50,
+        [data-theme='شب'] .bg-zinc-100,
+        [data-theme='شب'] .bg-neutral-50,
+        [data-theme='شب'] .bg-neutral-100,
+        [data-theme='شب'] .bg-stone-50,
+        [data-theme='شب'] .bg-stone-100 {
+            background-color: rgb(var(--surface)) !important;
+        }
+
+        [data-theme='شب'] .bg-white\/95,
+        [data-theme='شب'] .bg-white\/90,
+        [data-theme='شب'] .bg-white\/85,
+        [data-theme='شب'] .bg-white\/80 {
+            background-color: rgba(var(--surface), 0.95) !important;
+        }
+
+        [data-theme='شب'] .bg-white\/50,
+        [data-theme='شب'] .bg-white\/40,
+        [data-theme='شب'] .bg-white\/30 {
+            background-color: rgba(var(--surface), 0.5) !important;
+        }
+
+        [data-theme='شب'] .bg-white\/20,
+        [data-theme='شب'] .bg-white\/10 {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+        }
+
+        /* Hover Overrides */
+        [data-theme='شب'] .hover\:bg-gray-50:hover,
+        [data-theme='شب'] .hover\:bg-slate-50:hover,
+        [data-theme='شب'] .hover\:bg-zinc-50:hover,
+        [data-theme='شب'] .hover\:bg-gray-100:hover,
+        [data-theme='شب'] .hover\:bg-slate-100:hover,
+        [data-theme='شب'] .hover\:bg-black\/5:hover,
+        [data-theme='شب'] .hover\:bg-foreground\/5:hover {
+            background-color: rgba(255, 255, 255, 0.06) !important;
+        }
+
+        /* Text Overrides to guarantee readability */
+        [data-theme='شب'] .text-slate-900,
+        [data-theme='شب'] .text-slate-800,
+        [data-theme='شب'] .text-slate-700,
+        [data-theme='شب'] .text-gray-900,
+        [data-theme='شب'] .text-gray-800,
+        [data-theme='شب'] .text-gray-700,
+        [data-theme='شب'] .text-zinc-900,
+        [data-theme='شب'] .text-zinc-800,
+        [data-theme='شب'] .text-neutral-900,
+        [data-theme='شب'] .text-neutral-800,
+        [data-theme='شب'] .text-stone-900,
+        [data-theme='شب'] .text-stone-800,
+        [data-theme='شب'] .text-slate-950,
+        [data-theme='شب'] .text-gray-950,
+        [data-theme='شب'] .text-black {
+            color: rgb(var(--foreground)) !important;
+        }
+
+        /* Muted Text Overrides */
+        [data-theme='شب'] .text-slate-600,
+        [data-theme='شب'] .text-slate-500,
+        [data-theme='شب'] .text-gray-600,
+        [data-theme='شب'] .text-gray-500,
+        [data-theme='شب'] .text-zinc-600,
+        [data-theme='شب'] .text-zinc-500,
+        [data-theme='شب'] .text-neutral-600,
+        [data-theme='شب'] .text-neutral-500,
+        [data-theme='شب'] .text-foreground\/80,
+        [data-theme='شب'] .text-foreground\/70,
+        [data-theme='شب'] .text-foreground\/60 {
+            color: rgba(226, 232, 240, 0.7) !important;
+        }
+
+        /* Ultra Muted Text Overrides */
+        [data-theme='شب'] .text-slate-400,
+        [data-theme='شب'] .text-gray-400,
+        [data-theme='شب'] .text-zinc-400,
+        [data-theme='شب'] .text-foreground\/50,
+        [data-theme='شب'] .text-foreground\/40 {
+            color: rgba(226, 232, 240, 0.45) !important;
+        }
+
+        /* Borders Overrides */
+        [data-theme='شب'] .border-gray-100,
+        [data-theme='شب'] .border-gray-200,
+        [data-theme='شب'] .border-gray-300,
+        [data-theme='شب'] .border-slate-100,
+        [data-theme='شب'] .border-slate-200,
+        [data-theme='شب'] .border-slate-300,
+        [data-theme='شب'] .border-zinc-100,
+        [data-theme='شب'] .border-zinc-200,
+        [data-theme='شب'] .border-foreground\/10,
+        [data-theme='شب'] .border-foreground\/5,
+        [data-theme='شب'] .border-white {
+            border-color: rgba(255, 255, 255, 0.12) !important;
+        }
+
+        /* Form Elements & Inputs */
+        [data-theme='شب'] input[type="text"],
+        [data-theme='شب'] input[type="password"],
+        [data-theme='شب'] input[type="number"],
+        [data-theme='شب'] textarea,
+        [data-theme='شب'] select {
+            background-color: rgba(15, 15, 24, 0.6) !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+            color: rgb(var(--foreground)) !important;
+        }
+
+        [data-theme='شب'] input::placeholder,
+        [data-theme='شب'] textarea::placeholder {
+            color: rgba(226, 232, 240, 0.4) !important;
+        }
+
+        /* Scrollbars inside night theme */
+        [data-theme='شب'] ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03) !important;
+        }
+        [data-theme='شب'] ::-webkit-scrollbar-thumb {
+            background-color: rgba(139, 92, 246, 0.4) !important;
+        }
+        [data-theme='شب'] ::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(139, 92, 246, 0.7) !important;
+        }
+
+        /* Markdown in dark mode */
+        [data-theme='شب'] .markdown-body {
+            color: rgb(var(--foreground)) !important;
+        }
+
+        /* Shadow Optimization in Night theme for premium glow */
+        [data-theme='شب'] .interactive-shadow {
+            box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.3), 0 4px 12px -5px rgba(139, 92, 246, 0.2) !important;
+        }
+        [data-theme='شب'] .interactive-shadow-hover:hover {
+            box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.4), 0 10px 20px -8px rgba(139, 92, 246, 0.3) !important;
+        }
+
+        [data-theme='سبز'] {
+            --bg: 245 255 247;
+            --surface: 255 255 255;
+            --surface-alpha: rgba(255, 255, 255, 0.5);
+            --surface-alpha-heavy: rgba(255, 255, 255, 0.8);
+            --foreground: 21 58 35;
+            --primary: 22 163 74;
+            --primary-content: 255 255 255;
+            --accent: 167 243 208;
+            --shadow-color: 22 163 74;
+            --gradient: linear-gradient(135deg, #16A34A 0%, #63E6A9 100%);
+        }
+
+        [data-theme='طلایی'] {
+            --bg: 255 249 242;
+            --surface: 255 255 255;
+            --surface-alpha: rgba(255, 255, 255, 0.5);
+            --surface-alpha-heavy: rgba(255, 255, 255, 0.8);
+            --foreground: 68 46 6;
+            --primary: 200 155 61;
+            --primary-content: 255 255 255;
+            --accent: 255 217 142;
+            --shadow-color: 200 155 61;
+            --gradient: linear-gradient(135deg, #C89B3D 0%, #FFDA7A 100%);
+        }
+        
+        [data-theme='آبی'] {
+            --bg: 240 246 255;
+            --surface: 255 255 255;
+            --surface-alpha: rgba(255, 255, 255, 0.5);
+            --surface-alpha-heavy: rgba(255, 255, 255, 0.8);
+            --foreground: 18 39 83;
+            --primary: 18 62 155;
+            --primary-content: 255 255 255;
+            --accent: 46 154 254;
+            --shadow-color: 18 62 155;
+            --gradient: linear-gradient(135deg, #123E9B 0%, #2E9AFE 100%);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-family: 'Estedad', 'Vazirmatn', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: rgb(var(--bg));
+            color: rgb(var(--foreground));
+            transition: background-color 0.5s ease, color 0.5s ease;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(var(--primary), 0.6) rgba(var(--foreground), 0.05);
+            
+            /* Disable text selection */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .font-accent {
+            font-family: 'Lalezar', cursive;
+        }
+
+        .font-nastaliq {
+            font-family: 'IranNastaliq', cursive;
+        }
+
+        .bg-pattern {
+            background-image:
+                radial-gradient(rgba(var(--foreground), 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(var(--foreground), 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(var(--foreground), 0.02) 1px, transparent 1px);
+            background-size: 100px 100px, 20px 20px, 20px 20px;
+            background-position: -2px -2px, -1px -1px, -1px -1px;
+        }
+
+        /* Momentum scrolling for touch devices */
+        .overflow-y-auto {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* --- PROFESSIONAL SCROLLBAR STYLES --- */
+        
+        /* The entire scrollbar area */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+
+        /* The track (background) */
+        ::-webkit-scrollbar-track {
+            background: rgba(var(--foreground), 0.05);
+            border-radius: 8px;
+            margin: 4px;
+        }
+
+        /* The handle (thumb) */
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(var(--primary), 0.4);
+            border-radius: 8px;
+            border: 3px solid transparent; /* Creates space around thumb */
+            background-clip: content-box; /* Makes the color strictly inside content, allowing transparent border */
+            transition: background-color 0.3s ease;
+        }
+
+        /* Handle on hover */
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(var(--primary), 0.8);
+        }
+
+        /* Corner area */
+        ::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+
+        /* For Firefox */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(var(--primary), 0.4) rgba(var(--foreground), 0.05);
+        }
+        /* --- END SCROLLBAR STYLES --- */
+
+        /* Tailwind CSS Variable Integration */
+        .bg-background { background-color: rgb(var(--bg)); }
+        .bg-surface { background-color: rgb(var(--surface)); }
+        .bg-primary { background-color: rgb(var(--primary)); }
+        .text-foreground { color: rgb(var(--foreground)); }
+        .bg-primary-gradient { background: var(--gradient); }
+        .text-primary { color: rgb(var(--primary)); }
+        .text-primary-content { color: rgb(var(--primary-content)); }
+        .text-accent { color: rgb(var(--accent)); }
+        .border-primary { border-color: rgb(var(--primary)); }
+        .ring-primary { --tw-ring-color: rgb(var(--primary)); }
+
+        .glass-card {
+            background-color: var(--surface-alpha);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        [data-theme='روز'] .glass-card, [data-theme='سبز'] .glass-card, [data-theme='طلایی'] .glass-card, [data-theme='آبی'] .glass-card {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .interactive-shadow {
+            box-shadow: 0 10px 20px -5px rgba(var(--shadow-color), 0.15), 0 4px 8px -4px rgba(var(--shadow-color), 0.1);
+        }
+        .interactive-shadow-hover {
+            box-shadow: 0 15px 30px -5px rgba(var(--shadow-color), 0.25), 0 8px 12px -6px rgba(var(--shadow-color), 0.2);
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideInFromRight {
+            from { opacity: 0; transform: translateX(5%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInFromLeft {
+            from { opacity: 0; transform: translateX(-5%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse-slow {
+            50% {
+                opacity: .9;
+                transform: scale(1.02);
+            }
+        }
+
+        .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+        .animate-scale-in { animation: scaleIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .animate-slide-in-right {
+            animation: slideInFromRight 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        .animate-slide-in-left {
+            animation: slideInFromLeft 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Custom Slider Styles */
+        .custom-slider {
+            background-color: transparent; /* Ensure slider itself is transparent */
+            height: 16px; /* Height for the clickable area */
+        }
+
+        /* Webkit (Chrome, Safari, etc.) */
+        .custom-slider::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #d1d5db;
+            border-radius: 3px;
+        }
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -5px; /* (track height - thumb height) / 2 = (6 - 16) / 2 */
+            height: 16px;
+            width: 16px;
+            background: rgb(var(--primary));
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid rgb(var(--surface)); /* Add a border to make it pop */
+            box-shadow: 0 0 5px rgba(var(--primary), 0.5);
+        }
+
+        /* Firefox */
+        .custom-slider::-moz-range-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #d1d5db;
+            border-radius: 3px;
+        }
+        .custom-slider::-moz-range-thumb {
+            height: 16px;
+            width: 16px;
+            background: rgb(var(--primary));
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid rgb(var(--surface));
+            box-shadow: 0 0 5px rgba(var(--primary), 0.5);
+        }
+
+        /* Optimization for App Container to Prevent Horizontal Overflow on Mobile */
+        .app-container {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+            
+            /* Prevent horizontal scrolling and force fitting within viewport bounds */
+            body {
+                overflow-x: hidden;
+                width: 100%;
+            }
+        }
+
+        /* Responsive Mobile Typography Auto-Scale (15% Reduction) */
+        @media (max-width: 768px) {
+            html.mobile-font-scale,
+            .mobile-font-scale {
+                font-size: 85% !important;
+            }
+        }
+    </style>
+
+<link rel="stylesheet" href="/index.css">
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^18.2.0/",
+    "react": "https://aistudiocdn.com/react@^18.2.0",
+    "react-dom/client": "https://aistudiocdn.com/react-dom@^18.2.0/client",
+    "react-dom": "https://aistudiocdn.com/react-dom@^18.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^18.2.0/",
+    "firebase/app": "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js",
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js",
+    "firebase/": "https://aistudiocdn.com/firebase@^12.6.0/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-wB7BHCA8.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.5.0/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pptx-js@0.2.2/dist/pptx.min.js"></script>
+</body>
+</html>
